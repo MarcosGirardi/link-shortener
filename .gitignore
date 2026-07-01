@@ -1,0 +1,27 @@
+# Variables de entorno
+.env
+*.env
+.env.*
+
+# Dependencias
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build
+dist/
+build/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Prisma
+prisma/migrations/dev/

@@ -1,0 +1,31 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: link-shortener-app
+    ports:
+      - "2222:22"
+      - "5173:5173"
+      - "3000:3000"
+    volumes:
+      - /Users/marcos/Dev/projects/link-shortener:/workspace
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+    restart: no
+
+  postgres:
+    image: postgres:16
+    container_name: link-shortener-postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file:
+      - .env
+    restart: no
+
+volumes:
+  postgres_data:
